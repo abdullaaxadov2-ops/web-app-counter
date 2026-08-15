@@ -60,6 +60,11 @@ class User
         return new self($id, $data['login'], $data['password'], $data['counter']);
     }
 
+    public function resetCounter(): void
+    {
+        $this->counter = 0;
+    }
+
     public static function findByLogin(string $login): self
     {
         $db = Db::getPdo();
